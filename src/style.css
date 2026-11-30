@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+}
+
+aside {
+  width: 300px;
+  padding: 12px;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+  background: #fafafa;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #666;
+  margin: 16px 0 8px;
+}
+
+.leaflet-container {
+  flex: 1;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+li span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+li input[type='color'] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+li button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.upload,
+form button {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid #4363d8;
+  border-radius: 4px;
+  background: #4363d8;
+  color: white;
+  cursor: pointer;
+}
+
+form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+form select,
+form input[type='number'] {
+  width: 100%;
+  padding: 4px;
+}
+
+.field {
+  display: block;
+  margin: 8px 0;
+}
+
+.field span {
+  display: block;
+  color: #555;
+  margin-bottom: 2px;
+}
+
+.muted {
+  color: #888;
+}
+
+.error {
+  color: #c00;
+}
+
+.leaflet-popup-content table {
+  border-collapse: collapse;
+}
+
+.leaflet-popup-content th {
+  text-align: left;
+  padding-right: 8px;
+  color: #555;
+}
