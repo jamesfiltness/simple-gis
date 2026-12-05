@@ -1,4 +1,5 @@
 import * as turf from '@turf/turf'
+import polygonClipping from 'polygon-clipping'
 
 const isPoly = f => /Polygon/.test(f.geometry?.type)
 const anchor = f => (f.geometry.type === 'Point' ? f : turf.centroid(f))
@@ -10,8 +11,30 @@ function mergeProps(a = {}, b = {}) {
   return out
 }
 
+function unionTree(geoms) {
+  while (geoms.length > 1) {
+    const next = []
+    for (let i = 0; i < geoms.length; i += 2) {
+      next.push(i + 1 < geoms.length ? polygonClipping.union(geoms[i], geoms[i + 1]) : geoms[i])
+    }
+    geoms = next
+  }
+  return geoms[0]
+}
+
 function unionAll(features) {
-  return features.reduce((acc, f) => (acc ? turf.union(acc, f) : f), null)
+  if (features.length <= 1) return features[0] ?? null
+  const geoms = features.map(f =>
+    f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates
+  )
+  let coords
+  try {
+    coords = polygonClipping.union(...geoms)
+  } catch {
+    coords = unionTree(geoms)
+  }
+  if (!coords.length) return null
+  return coords.length === 1 ? turf.polygon(coords[0]) : turf.multiPolygon(coords)
 }
 
 function stat(features, property, type) {

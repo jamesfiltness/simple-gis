@@ -30,13 +30,13 @@ function propertiesOf(layer) {
   return [...keys]
 }
 
-function download(layer) {
-  const blob = new Blob([JSON.stringify(layer.data)], { type: 'application/geo+json' })
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = `${layer.name}.geojson`
-  a.click()
-  URL.revokeObjectURL(a.href)
+// Leaflet applies a GeoJSON layer's style to its point markers too, after
+// pointToLayer, so points need their own fill here or they get the polygons'.
+function layerStyle(color) {
+  return feature =>
+    /Point$/.test(feature?.geometry?.type ?? '')
+      ? { color, weight: 1, fillColor: color, fillOpacity: 0.8 }
+      : { color, weight: 2, fillOpacity: 0.3 }
 }
 
 export default function App() {
@@ -170,7 +170,6 @@ export default function App() {
                 <span title={l.name}>
                   {l.name} <small>({l.data.features.length})</small>
                 </span>
-                <button title="Download" onClick={() => download(l)}>⤓</button>
                 <button title="Remove" onClick={() => setLayers(ls => ls.filter(x => x.id !== l.id))}>×</button>
               </li>
             ))}
@@ -214,8 +213,8 @@ export default function App() {
             <GeoJSON
               key={`${l.id}-${l.color}`}
               data={l.data}
-              style={{ color: l.color, weight: 2, fillOpacity: 0.3 }}
-              pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: 5, fillOpacity: 0.8 })}
+              style={layerStyle(l.color)}
+              pointToLayer={(f, latlng) => L.circleMarker(latlng, { radius: 5 })}
               onEachFeature={popup}
             />
           ))}
